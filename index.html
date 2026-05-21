@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista encadeada simples</title>
+ 
+    <style>
+        body {
+            font-family: Arial;
+            margin: 30px;
+        }
+ 
+        button {
+            width: 150px;
+        }
+ 
+        input {
+            width: 450px;
+        }
+ 
+        input, button {
+            margin: 5px;
+            padding: 8px;
+        }
+ 
+        #saida {
+            margin-top: 20px;
+            padding: 15px;
+            border: 1px solid #ccc;
+        }
+    </style>
+</head>
+<body>
+    <h1>Lista encadeada (versão simples)</h1>
+ 
+    <input type="text" id="nome" placeholder="Digite um nome">
+   
+    <br>
+   
+    <button onclick="adicionarFim()">Adicionar no Fim</button>
+    <button onclick="adicionarInicio()">Adicionar no Início</button>
+    <button onclick="remover()">Remover do Fim </button>
+ 
+    <br>
+   
+    <button onclick="contar()">Contar elementos</button>
+    <button onclick="buscar()">Buscar nome</button>
+    <button onclick="mostrar()">Mostrar Lista</button>
+ 
+    <div id="saida"></div>
+ 
+    <script>
+        // "Lista encadeadea" simulada
+        let valores = [];
+        let proximo = [];
+ 
+        let inicio = -1;
+        let ultimo = -1;
+ 
+        function adicionarFim(){
+            let nome= document.getElementById("nome").value;
+            if(nome === ""){
+                alert("Digite um nome");
+                return;
+            }
+ 
+            let novoIndice = valores.length;
+            valores.push(nome);
+            proximo.push(-1);
+ 
+            if(inicio === -1){
+                inicio = novoIndice;
+                ultimo = novoIndice;
+            } else {
+                proximo[ultimo] = novoIndice;
+                ultimo = novoIndice;
+            }
+            document.getElementById("nome").value = "";
+            mostrar();
+        }
+       
+        function adicionarInicio(){
+            let nome= document.getElementById("nome").value;
+            if(nome === ""){
+                alert("Digite um nome");
+                return;
+            }
+ 
+            let novoIndice = valores.length;
+            valores.push(nome);
+            proximo.push(inicio);
+           
+            inicio = novoIndice;
+ 
+            if(ultimo === -1){
+                ultimo = novoIndice;
+            }
+ 
+            document.getElementById("nome").value = "";
+            mostrar();
+        }
+       
+        function remover() {
+            if (inicio === -1) {
+                alert("Lista vazia");
+                return;
+            }
+
+            if (inicio === ultimo) {
+                valores[inicio] = null;
+                proximo[inicio] = -1;
+
+                inicio = -1;
+                ultimo = -1;
+
+                mostrar();
+                return;
+            }
+
+            let atual = inicio;
+
+            while (proximo[atual] !== ultimo) {
+                atual = proximo[atual];
+            }
+
+            proximo[atual] = -1;
+            ultimo = atual;
+
+            mostrar();
+        }
+
+        function contar() {
+            let resultado = "";
+            let atual = inicio;
+            let elementos = 0
+            
+            if (inicio === -1) {
+                alert("Lista vazia");
+                return;
+            }
+
+            if (inicio === ultimo) {
+                document.getElementById("saida").innerHTML = "1 elemento";
+                return;
+            }
+
+            while(atual != -1){
+                elementos += 1;
+                atual = proximo[atual];
+            }
+
+            resultado = elementos + " elementos";
+            document.getElementById("saida").innerHTML = resultado;
+        }
+        
+        function buscar() {
+            let nome = document.getElementById("nome").value;
+            let atual = inicio;
+
+
+            if(nome === ""){
+                alert("Digite um nome");
+                return;
+            }
+
+            while(atual != -1){
+                if(nome === valores[atual] && proximo[atual] === -1){
+                    let elemento = proximo[atual - 1] + 1;
+                    document.getElementById("saida").innerHTML = "Elemento '"+ nome + "' econtrado na posição " + elemento;
+                    return;
+                }
+                else if(nome === valores[atual]){
+                    document.getElementById("saida").innerHTML = "Elemento '"+ nome + "' econtrado na posição " + proximo[atual];
+                    return;
+                }
+
+                atual = proximo[atual];
+            }
+        }
+        
+
+        function mostrar(){
+            let resultado = "";
+            let atual = inicio;
+ 
+           
+ 
+            while(atual !== -1){
+                resultado += valores[atual] + "→";
+                atual = proximo[atual];
+            }
+ 
+            if(inicio === -1){
+                resultado = "Lista vazia";
+            }
+            else {
+                resultado += "null";
+            }
+            document.getElementById("saida").innerHTML = resultado;
+        }
+    </script>
+</body>
+</html>
+ 
